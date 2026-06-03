@@ -1,0 +1,115 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top left, rgba(131, 104, 255, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255, 103, 184, 0.16), transparent 28%),
+    linear-gradient(180deg, #fdf7ff 0%, #f5f1ff 100%);
+}
+
+.board-card {
+  width: min(480px, 100%);
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(41, 22, 86, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: floatIn 0.6s ease;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  letter-spacing: -0.05em;
+  color: #3d2567;
+}
+
+.status {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #5f4b85;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5efff 100%);
+  border: 2px solid rgba(125, 82, 255, 0.18);
+  box-shadow: 0 12px 24px rgba(77, 46, 143, 0.08);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: #6646cc;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px rgba(77, 46, 143, 0.14);
+}
+
+.cell.played {
+  animation: popIn 0.22s ease forwards;
+  background: linear-gradient(180deg, #f8f1ff 0%, #eddeff 100%);
+}
+
+.cell.X {
+  color: #5b21b6;
+}
+
+.cell.O {
+  color: #d946ef;
+}
+
+.reset {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+  box-shadow: 0 14px 26px rgba(124, 58, 237, 0.22);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.reset:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(124, 58, 237, 0.28);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.82);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatIn {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
